@@ -4,6 +4,7 @@ use std::sync::Mutex;
 #[derive(Default)]
 pub struct Metrics {
     pub running: AtomicBool,
+    pub denoise_ok: AtomicBool,
     latency_us: AtomicU32,
     cpu_milli: AtomicU32,
     level_cdb: AtomicU32,

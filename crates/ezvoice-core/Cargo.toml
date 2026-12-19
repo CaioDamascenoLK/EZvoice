@@ -8,3 +8,5 @@ serde = { version = "1", features = ["derive"] }
 rubato = "0.15"
 cpal = "0.15"
 ringbuf = "0.4"
+deep_filter = { git = "https://github.com/Rikorose/DeepFilterNet", tag = "v0.5.6", default-features = false, features = ["tract", "default-model-ll"] }
+ndarray = "0.15"

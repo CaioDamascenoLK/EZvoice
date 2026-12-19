@@ -1,8 +1,10 @@
 mod compressor;
+mod denoise;
 mod eq;
 mod gain;
 
 pub use compressor::{CompParams, Compressor};
+pub use denoise::Denoise;
 pub use eq::{EqParams, VoiceEq};
 pub use gain::Gain;
 

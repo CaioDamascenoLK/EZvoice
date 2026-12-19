@@ -64,7 +64,7 @@ fn monitor_gets_same_signal_scaled() {
 }
 
 #[test]
-fn latency_reported_under_40ms() {
+fn latency_reported_under_60ms_with_denoise() {
     let (backend, h) = FakeBackend::new();
     let mut e = Engine::new(Box::new(backend));
     e.start(cfg(false)).unwrap();
@@ -74,7 +74,7 @@ fn latency_reported_under_40ms() {
     }
     let st = e.status();
     assert!(st.running);
-    assert!(st.latency_ms > 0.0 && st.latency_ms < 40.0, "{}", st.latency_ms);
+    assert!(st.latency_ms > 0.0 && st.latency_ms < 60.0, "{}", st.latency_ms);
 }
 
 #[test]
@@ -97,4 +97,12 @@ fn stage_toggle_from_other_thread() {
     t.join().unwrap();
     assert_eq!(total, 200 * 480);
     assert!(e.status().running);
+}
+
+#[test]
+fn denoise_available_reported() {
+    let (backend, _h) = FakeBackend::new();
+    let mut e = Engine::new(Box::new(backend));
+    e.start(cfg(false)).unwrap();
+    assert!(e.status().denoise_available);
 }

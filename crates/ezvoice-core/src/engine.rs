@@ -39,6 +39,7 @@ pub struct EngineStatus {
     pub cpu_percent: f32,
     pub input_level_db: f32,
     pub error: Option<String>,
+    pub denoise_available: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -65,6 +66,10 @@ pub type ChainFactory = Box<dyn Fn(&ChainParams) -> Chain + Send + Sync>;
 
 pub fn default_chain(p: &ChainParams) -> Chain {
     let mut c = Chain::new();
+    if let Ok(mut d) = crate::stages::Denoise::new() {
+        d.set_strength(p.denoise_strength);
+        c.push(StageId::Denoise, Box::new(d));
+    }
     c.push(StageId::Eq, Box::new(VoiceEq::new(p.eq)));
     c.push(StageId::Compressor, Box::new(Compressor::new(p.comp)));
     c.push(StageId::Gain, Box::new(Gain::new(p.gain_db)));
@@ -215,6 +220,7 @@ impl Engine {
         self.metrics.clear();
         let params = *self.params.lock().unwrap();
         let mut chain = (self.factory)(&params);
+        self.metrics.denoise_ok.store(chain.has(StageId::Denoise), Relaxed);
         for (id, on) in self.enabled.lock().unwrap().iter() {
             chain.set_enabled(*id, *on);
         }
@@ -304,6 +310,7 @@ impl Engine {
             cpu_percent: m.cpu_percent(),
             input_level_db: m.level_db(),
             error: m.error(),
+            denoise_available: m.denoise_ok.load(Relaxed),
         }
     }
 }

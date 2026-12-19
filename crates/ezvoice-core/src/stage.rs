@@ -69,6 +69,10 @@ impl Chain {
         }
     }
 
+    pub fn has(&self, id: StageId) -> bool {
+        self.entries.iter().any(|e| e.id == id)
+    }
+
     pub fn is_enabled(&self, id: StageId) -> bool {
         self.entries.iter().any(|e| e.id == id && e.enabled)
     }
