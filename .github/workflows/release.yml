@@ -1,7 +1,8 @@
 name: Release
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -9,21 +10,40 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Versão já publicada?
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "A v$VERSION já tem release; suba a versão no tauri.conf.json pra publicar outra."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: dtolnay/rust-toolchain@stable
+        if: steps.check.outputs.skip == 'false'
       - uses: Swatinem/rust-cache@v2
+        if: steps.check.outputs.skip == 'false'
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip == 'false'
         with:
           node-version: 20
       - name: Testes do core
+        if: steps.check.outputs.skip == 'false'
         run: cargo test -p ezvoice-core --release
       - name: Build e release
+        if: steps.check.outputs.skip == 'false'
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tauriScript: npx --yes @tauri-apps/cli@2
-          tagName: ${{ github.ref_name }}
-          releaseName: "EZvoice ${{ github.ref_name }}"
+          tagName: v__VERSION__
+          releaseName: "EZvoice v__VERSION__"
           releaseBody: "Instale o .msi ou o -setup.exe. Precisa do cabo virtual (VB-Cable) instalado pra outros programas ouvirem sua voz."
           releaseDraft: false
           prerelease: false
