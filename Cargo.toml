@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/ezvoice-core"]
+
+[profile.release]
+lto = "thin"
+
+[profile.dev.package."*"]
+opt-level = 2
