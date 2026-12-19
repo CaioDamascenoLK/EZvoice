@@ -117,6 +117,10 @@ impl Stage for VoiceEq {
         }
     }
 
+    fn configure(&mut self, p: &crate::engine::ChainParams) {
+        self.set_params(p.eq);
+    }
+
     fn reset(&mut self) {
         for b in self.bands.iter_mut() {
             b.clear();

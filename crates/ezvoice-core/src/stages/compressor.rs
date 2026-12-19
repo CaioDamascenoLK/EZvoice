@@ -60,6 +60,10 @@ impl Stage for Compressor {
         }
     }
 
+    fn configure(&mut self, p: &crate::engine::ChainParams) {
+        self.set_params(p.comp);
+    }
+
     fn reset(&mut self) {
         self.env = 0.0;
         self.avg = 0.0;

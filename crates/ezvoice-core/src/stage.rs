@@ -9,6 +9,7 @@ pub trait Stage: Send {
     fn latency_samples(&self) -> usize {
         0
     }
+    fn configure(&mut self, _p: &crate::engine::ChainParams) {}
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Serialize, Deserialize)]
@@ -96,6 +97,12 @@ impl Chain {
                 *s = *d * (1.0 - wet) + *s * wet;
             }
             e.fading = false;
+        }
+    }
+
+    pub fn configure(&mut self, p: &crate::engine::ChainParams) {
+        for e in self.entries.iter_mut() {
+            e.stage.configure(p);
         }
     }
 

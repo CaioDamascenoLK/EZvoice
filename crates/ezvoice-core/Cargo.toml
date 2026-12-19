@@ -7,3 +7,4 @@ edition = "2021"
 serde = { version = "1", features = ["derive"] }
 rubato = "0.15"
 cpal = "0.15"
+ringbuf = "0.4"

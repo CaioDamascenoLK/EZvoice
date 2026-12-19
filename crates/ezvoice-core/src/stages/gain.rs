@@ -28,6 +28,10 @@ impl Stage for Gain {
         self.current = self.target;
     }
 
+    fn configure(&mut self, p: &crate::engine::ChainParams) {
+        self.set_db(p.gain_db);
+    }
+
     fn reset(&mut self) {
         self.current = self.target;
     }
