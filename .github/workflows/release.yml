@@ -1,0 +1,29 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Testes do core
+        run: cargo test -p ezvoice-core --release
+      - name: Build e release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tauriScript: npx --yes @tauri-apps/cli@2
+          tagName: ${{ github.ref_name }}
+          releaseName: "EZvoice ${{ github.ref_name }}"
+          releaseBody: "Instale o .msi ou o -setup.exe. Precisa do cabo virtual (VB-Cable) instalado pra outros programas ouvirem sua voz."
+          releaseDraft: false
+          prerelease: false
