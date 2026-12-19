@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EZvoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner-cable" class="banner warn" hidden>
+    <span>Pra outros programas ouvirem sua voz, instale o cabo virtual.</span>
+    <button id="btn-cable" class="btn small">Instalar cabo virtual</button>
+  </div>
+  <div id="banner-error" class="banner error" hidden></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="name">EZ<b>voice</b></span>
+    </div>
+    <span id="state-pill" class="pill">desligado</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <label class="field">
+        <span>Microfone</span>
+        <select id="sel-input"></select>
+      </label>
+
+      <button id="btn-power" class="power" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span id="power-label">LIGAR</span>
+      </button>
+
+      <div class="meters">
+        <span>atraso <b id="m-latency">--</b> ms</span>
+        <span>CPU <b id="m-cpu">--</b>%</span>
+        <div class="level" aria-label="nível do microfone"><div id="m-level"></div></div>
+      </div>
+      <p id="hint" class="hint" hidden>No Discord ou OBS, escolha o microfone <b>CABLE Output</b>.</p>
+    </section>
+
+    <section class="card">
+      <div class="row-head">
+        <label class="toggle"><input type="checkbox" id="chk-denoise"><span></span>Limpeza</label>
+        <span id="denoise-off" class="muted" hidden>Limpeza indisponível</span>
+      </div>
+      <label class="slider"><span>força</span><input type="range" id="rng-denoise" min="0" max="100" value="70"></label>
+    </section>
+
+    <section class="card">
+      <div class="row-head">
+        <label class="toggle"><input type="checkbox" id="chk-finish"><span></span>Acabamento</label>
+      </div>
+      <label class="slider"><span>grave</span><input type="range" id="rng-warmth" min="-6" max="9" step="0.5" value="2"></label>
+      <label class="slider"><span>presença</span><input type="range" id="rng-presence" min="-6" max="9" step="0.5" value="3"></label>
+      <label class="slider"><span>compressão</span><input type="range" id="rng-comp" min="0" max="100" value="40"></label>
+      <label class="slider"><span>volume</span><input type="range" id="rng-gain" min="-12" max="12" step="0.5" value="0"></label>
+    </section>
+
+    <section class="card">
+      <div class="row-head">
+        <label class="toggle"><input type="checkbox" id="chk-monitor"><span></span>Retorno no fone</label>
+      </div>
+      <label class="field">
+        <span>Fone</span>
+        <select id="sel-monitor"></select>
+      </label>
+      <label class="slider"><span>volume</span><input type="range" id="rng-monitor" min="0" max="100" value="80"></label>
+    </section>
+
+    <footer class="foot">Atalho liga/desliga: <kbd id="hotkey">Ctrl+Alt+V</kbd></footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

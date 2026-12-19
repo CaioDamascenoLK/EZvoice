@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/ezvoice-core"]
+members = ["crates/ezvoice-core", "src-tauri"]
 
 [profile.release]
 lto = "thin"
